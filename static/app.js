@@ -86,7 +86,19 @@ async function loadRows() {
       say("Category updated.");
       await refresh();
     });
-    return row(t.date, t.description, t.account, amountCell(t), select);
+    const actions = el("span");
+    actions.append(select);
+    if (t.import_id === null) {
+      const remove = el("button", "Delete", { type: "button" });
+      remove.onclick = () => run(async () => {
+        if (!confirm(`Delete "${t.description}" (${money(t.amount)})?`)) return;
+        await post("/api/transaction/delete", { id: t.id });
+        say("Entry deleted.");
+        await refresh();
+      });
+      actions.append(" ", remove);
+    }
+    return row(t.date, t.description, t.account, amountCell(t), actions);
   }));
 }
 
@@ -94,6 +106,7 @@ async function loadMeta() {
   meta = await api("/api/meta");
   options($("filter"), meta.categories, "All categories");
   options($("ruleCategory"), meta.categories);
+  options($("cashCategory"), meta.categories);
   $("ruleRows").replaceChildren(...meta.rules.map((r) => {
     const remove = el("button", "Delete");
     remove.onclick = () => run(async () => { await post("/api/rule/delete", { id: r.id }); await refresh(); });
@@ -146,6 +159,19 @@ $("confirm").onclick = () => run(async () => {
   say(`Saved ${result.added} transactions, skipped ${result.skipped} duplicates.`);
   await refresh();
 });
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$("cashDate").value = today();
+$("cashForm").onsubmit = (event) => {
+  event.preventDefault();
+  run(async () => {
+    await post("/api/transaction", { date: $("cashDate").value, description: $("cashText").value,
+      amount: $("cashAmount").value, category: $("cashCategory").value });
+    $("cashText").value = "";
+    $("cashAmount").value = "";
+    say("Entry added.");
+    await refresh();
+  });
+};
 $("ruleForm").onsubmit = (event) => {
   event.preventDefault();
   run(async () => {

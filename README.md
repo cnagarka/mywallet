@@ -77,6 +77,11 @@ Workbook figures and statement transactions are kept separate, so nothing is cou
 
 Upload `samples/statement.csv`. All data in it is made up.
 
+## Cash and other manual entries
+
+Add them on the Transactions tab; only these can be deleted one at a time. If you also
+count ATM withdrawals as spend, set those withdrawals to "Transfer" so cash is not counted twice.
+
 ## Supported statements
 
 CSV, XLSX and XLS with a date, description and debit/credit or amount columns, plus
