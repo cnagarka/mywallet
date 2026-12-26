@@ -4,11 +4,13 @@ import csv
 import hashlib
 import io
 import json
+import math
 import os
 import secrets
 import sqlite3
 from collections import Counter
 from contextlib import closing
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -160,6 +162,25 @@ def export_csv(con):
     return out.getvalue()
 
 
+def add_manual(con, body):
+    """A spend typed in by hand, e.g. cash. Identical entries are allowed."""
+    try:
+        day = date.fromisoformat(str(body["date"])).isoformat()
+        amount = round(float(body["amount"]), 2)
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("Enter a valid date and amount.")
+    if not (math.isfinite(amount) and 0 < amount <= 1e10):
+        raise ValueError("Amount must be more than zero.")
+    description = " ".join(str(body.get("description", "")).split())[:300]
+    if not description:
+        raise ValueError("Enter a description.")
+    category = check_category(body.get("category"))
+    con.execute("INSERT INTO txns(date, description, amount, direction, category, account,"
+                " manual, fingerprint) VALUES(?,?,?,?,?,'Cash',1,?)",
+                (day, description, amount, "credit" if category == "Income" else "debit",
+                 category, "manual-" + secrets.token_hex(16)))
+
+
 def check_category(name):
     if name not in CATEGORIES:
         raise ValueError("Unknown category")
@@ -276,6 +297,13 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/rule/delete":
             con.execute("DELETE FROM rules WHERE id=?", (body["id"],))
             recategorize(con)
+        elif path == "/api/transaction":
+            add_manual(con, body)
+        elif path == "/api/transaction/delete":
+            # Only hand-typed rows; imported ones are removed with their file.
+            if not con.execute("DELETE FROM txns WHERE id=? AND import_id IS NULL",
+                               (body["id"],)).rowcount:
+                raise ValueError("Only entries you added by hand can be deleted here.")
         elif path == "/api/finance/delete":
             con.execute("DELETE FROM finance")
         elif path == "/api/import/delete":
