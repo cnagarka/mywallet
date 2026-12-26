@@ -1,0 +1,5 @@
+# Only needed for Excel and PDF. CSV works with plain Python.
+openpyxl
+xlrd
+pdfplumber
+fonttools

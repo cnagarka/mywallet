@@ -1,0 +1,21 @@
+# Personal data must never be committed
+data/
+*.db
+*.sqlite*
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.pdf
+*.zip
+*.png
+*.jpg
+*.jpeg
+.env
+# The only data files allowed: made-up samples
+!samples/*.csv
+
+.venv/
+__pycache__/
+.DS_Store

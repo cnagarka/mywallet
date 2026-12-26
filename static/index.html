@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Wallet</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>My Wallet</h1>
+  <nav>
+    <button data-tab="overview">Overview</button>
+    <button data-tab="budget">Budget</button>
+    <button data-tab="goals">Goals</button>
+    <button data-tab="dashboard">Spending</button>
+    <button data-tab="transactions">Transactions</button>
+    <button data-tab="upload">Upload</button>
+    <button data-tab="rules">Rules</button>
+  </nav>
+  <label id="monthPick">Month <select id="month"></select></label>
+</header>
+<main>
+  <p id="message" role="status"></p>
+
+  <section id="overview">
+    <p class="empty">Import your finance workbook on the Upload tab to see your overview.</p>
+    <div class="content">
+      <div class="tiles" id="heroTiles"></div>
+      <div class="card"><h2>Income and outgoings by month</h2>
+        <p class="legend"><span class="key k0"></span>Income <span class="key k1"></span>Outgoings <span class="muted">Faded months are still to come.</span></p>
+        <div class="scroll" id="cashChart"></div><p id="chartDetail" class="muted" role="status">Select a month to see its figures.</p></div>
+      <div class="columns">
+        <div class="card"><h2>Investment holdings</h2><div id="assetBar" class="stack"></div><table id="assetTable"></table></div>
+        <div class="card"><h2>Monthly expense budget (FF Expenses)</h2><div id="planBars"></div></div>
+      </div>
+      <div class="card" id="checks"><h2>Worth checking in your sheet</h2><ul></ul></div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <p class="empty">No budget imported yet.</p>
+    <div class="content">
+      <div class="bar"><label>Financial year <select id="year"></select></label></div>
+      <div class="tiles" id="yearTiles"></div>
+      <div class="card scroll"><table id="budgetTable"></table></div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <p class="empty">No goals imported yet.</p>
+    <div class="content">
+      <div class="tiles" id="goalTiles"></div>
+      <div class="card scroll"><h2>Active SIPs by goal</h2><table id="sipTable"></table></div>
+      <div class="card"><h2>Milestones and family goals</h2><div id="milestones"></div></div>
+      <div class="columns">
+        <div class="card scroll"><h2>Card limits</h2><table id="cardTable"></table></div>
+        <details class="card scroll"><summary>Older SIP list (SIPs tab)</summary><table id="oldSips"></table></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard">
+    <div class="tiles">
+      <div><span>Spent</span><strong id="spent"></strong></div>
+      <div><span>Invested</span><strong id="invested"></strong></div>
+      <div><span>Income</span><strong id="income"></strong></div>
+      <div><span>Uncategorized</span><strong id="uncategorized"></strong></div>
+    </div>
+    <p id="note" class="muted"></p>
+    <h2>Where the money went</h2>
+    <div id="categories"></div>
+    <h2>Month by month</h2>
+    <table><thead><tr><th>Month</th><th class="num">Spent</th><th class="num">Invested</th><th class="num">Income</th></tr></thead><tbody id="monthly"></tbody></table>
+  </section>
+
+  <section id="transactions">
+    <div class="bar">
+      <input id="search" type="search" placeholder="Search description">
+      <select id="filter"></select>
+      <a href="/api/export">Export CSV</a>
+    </div>
+    <table><thead><tr><th>Date</th><th>Description</th><th>Account</th><th class="num">Amount</th><th>Category</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+
+  <section id="upload">
+    <h2>Finance workbook</h2>
+    <p class="muted">Budget year tabs and FF tabs. Importing again replaces the earlier copy.</p>
+    <form id="workbookForm">
+      <label>Workbook (.xlsx) <input id="workbook" type="file" accept=".xlsx" required></label>
+      <button>Import workbook</button>
+      <button type="button" id="forget">Remove imported workbook</button>
+    </form>
+    <h2>Bank or card statement</h2>
+    <form id="uploadForm">
+      <label>Statement file (CSV, XLSX, XLS, PDF) <input id="file" type="file" accept=".csv,.txt,.xlsx,.xls,.pdf" required></label>
+      <label>Account name <input id="account" placeholder="e.g. HDFC Savings" required></label>
+      <label>PDF password, if any (not saved) <input id="password" type="password" autocomplete="off"></label>
+      <button>Preview</button>
+    </form>
+    <div id="preview" hidden>
+      <p id="previewInfo"></p>
+      <button id="confirm">Save these transactions</button>
+      <table><thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th>Category</th></tr></thead><tbody id="previewRows"></tbody></table>
+    </div>
+    <h2>Imported files</h2>
+    <table><thead><tr><th>File</th><th>Account</th><th>Imported</th><th class="num">Rows</th><th></th></tr></thead><tbody id="imports"></tbody></table>
+  </section>
+
+  <section id="rules">
+    <p class="muted">Your rules override the built-in ones. A rule matches whole words in the description, for example a UPI ID or a shop name.</p>
+    <form id="ruleForm" class="bar">
+      <input id="keyword" placeholder="Keyword, e.g. corner store" required minlength="3">
+      <select id="ruleCategory"></select>
+      <button>Add rule</button>
+    </form>
+    <table><thead><tr><th>Keyword</th><th>Category</th><th></th></tr></thead><tbody id="ruleRows"></tbody></table>
+  </section>
+</main>
+<script src="/app.js"></script>
+<script src="/finance.js"></script>
+</body>
+</html>
