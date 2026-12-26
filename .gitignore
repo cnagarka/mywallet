@@ -21,4 +21,8 @@ __pycache__/
 .DS_Store
 
 # Demo screenshots (made-up data only)
-!docs/screenshots/*.png
+!docs/screenshots/overview.png
+!docs/screenshots/spending.png
+!docs/screenshots/transactions.png
+!docs/screenshots/budget.png
+!docs/screenshots/goals.png

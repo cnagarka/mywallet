@@ -89,3 +89,13 @@ Never attach a real statement, workbook, database or screenshot to an issue or p
 request. Reproduce problems with made-up data.
 
 Licensed under the MIT License.
+
+## Protect your data when contributing
+
+After cloning, turn on the commit check once:
+
+    git config core.hooksPath .githooks
+
+It refuses databases, spreadsheets, statements and images. To update the demo
+screenshots, check that they show only made-up data, then commit with
+`ALLOW_SCREENSHOTS=1 git commit`. The check cannot read what is inside a file.

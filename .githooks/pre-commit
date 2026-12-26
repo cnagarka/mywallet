@@ -1,0 +1,21 @@
+#!/bin/sh
+# Stops personal data from being committed, even if added with "git add -f".
+git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR | {
+  bad=0
+  while IFS= read -r file; do
+    case "$(printf '%s' "$file" | tr '[:upper:]' '[:lower:]')" in
+      samples/*.csv) ;;
+      *.png|*.jpg|*.jpeg|*.heic|*.gif|*.webp)
+        if [ "$ALLOW_SCREENSHOTS" != 1 ]; then
+          echo "Blocked image: $file" >&2; bad=1
+        fi ;;
+      *.db|*.db-*|*.sqlite*|*.csv|*.tsv|*.xls|*.xlsx|*.xlsm|*.pdf|*.zip|data/*|*.env)
+        echo "Blocked data file: $file" >&2; bad=1 ;;
+    esac
+  done
+  if [ "$bad" = 1 ]; then
+    echo "Commit stopped. Unstage with: git restore --staged <file>" >&2
+    echo "Only if every screenshot shows made-up data: ALLOW_SCREENSHOTS=1 git commit" >&2
+  fi
+  exit $bad
+}
