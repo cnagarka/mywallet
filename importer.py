@@ -205,7 +205,7 @@ def read_pdf_text(text):
     return parsed
 
 
-# Some statements (e.g. HDFC PIXEL card) draw digits with private-use font glyphs,
+# Some statements draw digits with private-use font glyphs,
 # which would otherwise come out as blank boxes.
 GLYPHS = str.maketrans({**{0xE03B + i: str(i) for i in range(10)},
                         0xE045: ",", 0xE046: ".", 0xE048: ":", 0xE04E: "+"})
@@ -232,15 +232,15 @@ def read_card_text(text):
     return parsed
 
 
-# ICICI cards: "14/12/2026  14769314981  MERCHANT  13  273.00 CR" (13 = reward points)
-ICICI_LINE = re.compile(r"(\d{2}/\d{2}/\d{4})\s+\d{8,}\s+(.*?)\s+-?\d+\s+"
+# Card layout with a serial number: "14/12/2026  14769314981  MERCHANT  13  273.00 CR" (13 = reward points)
+SERIAL_LINE = re.compile(r"(\d{2}/\d{2}/\d{4})\s+\d{8,}\s+(.*?)\s+-?\d+\s+"
                         r"([\d,]+\.\d{2})(\s*CR)?\s*$")
 
 
-def read_icici_text(text):
+def read_serial_text(text):
     parsed = []
     for line in text.splitlines():
-        match = ICICI_LINE.search(line)
+        match = SERIAL_LINE.search(line)
         if match:
             day, desc, amount, credit = match.groups()
             parsed.append(_txn(parse_date(day), desc, parse_amount(amount)[0],
@@ -257,7 +257,7 @@ def read_scrambled(pdf):
         chars = glyphs.decode_chars(page)
         if chars:
             lines.append(extract_text(chars, x_tolerance=1.0))
-    return read_icici_text("\n".join(lines))
+    return read_serial_text("\n".join(lines))
 
 
 def read_pdf(data, password):
@@ -273,7 +273,7 @@ def read_pdf(data, password):
                                         for page in pdf.pages))
         if card:
             return card
-        scrambled = read_scrambled(pdf) or read_icici_text(
+        scrambled = read_scrambled(pdf) or read_serial_text(
             "\n".join(page.extract_text() or "" for page in pdf.pages))
         if scrambled:
             if any("\ufffd" in t["description"] for t in scrambled):

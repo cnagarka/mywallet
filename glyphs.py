@@ -1,4 +1,4 @@
-"""Read statements whose fonts give the wrong text (e.g. ICICI Amazon Pay card).
+"""Read statements whose fonts give the wrong text.
 
 The PDF's character codes are scrambled, but each letter's drawn shape is not. So
 look up every shape in a table (glyph_shapes.json) to get the real character.

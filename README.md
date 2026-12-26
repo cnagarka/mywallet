@@ -56,7 +56,7 @@ Upload `samples/statement.csv`. All data in it is made up.
 ## Supported statements
 
 CSV, XLSX and XLS with a date, description and debit/credit or amount columns, plus
-HDFC PIXEL and ICICI Amazon Pay credit card PDFs. Other layouts may need a new parser.
+some credit card PDF layouts. Other layouts may need a new parser.
 The workbook import expects a particular layout; see `workbook.py`.
 
 ## Contributing

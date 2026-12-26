@@ -16,7 +16,7 @@ DEFAULT_RULES = {
     "Shopping": "amazon, flipkart, myntra, ajio, meesho, nykaa, decathlon, croma, "
                 "reliance digital, lifestyle, westside, zudio, pantaloons, shoppers stop, ikea",
     "Household Online Delivery": "blinkit, zepto, bigbasket, instamart, swiggy instamart, "
-                "jiomart, amazon pay in grocery, amazon fresh, flipkart minutes, dmart, milkbasket, country delight, grofers",
+                "jiomart, grocery, amazon fresh, flipkart minutes, dmart, milkbasket, country delight, grofers",
     "Restaurant": "swiggy, zomato, restaurant, cafe, hotel, dominos, mcdonald, kfc, "
                 "starbucks, pizza, barbeque, burger king, subway, bakery, dhaba, eatclub, "
                 "tea shop, samosa, sandwich",
@@ -31,7 +31,7 @@ DEFAULT_RULES = {
                 "gas bill, mngl, recharge, billdesk",
     "Rent & Housing": "rent, maintenance, society, nobroker",
     "Health": "pharmacy, pharmeasy, apollo, chemist, 1mg, netmeds, hospital, clinic, diagnostic, medical",
-    "Travel": "amazon pay in flights, flights, irctc, uber, ola, rapido, makemytrip, goibibo, indigo, air india, redbus, metro",
+    "Travel": "flights, irctc, uber, ola, rapido, makemytrip, goibibo, indigo, air india, redbus, metro",
     "Entertainment": "netflix, spotify, hotstar, prime video, bookmyshow, pvr, inox, youtube",
     "Insurance": "insurance, lic of india, premium",
     "Loan EMI": "emi, loan",
