@@ -2,6 +2,30 @@
 
 A local expense tracker. Upload bank or card statements, review, save.
 
+## Screenshots
+
+All figures and names shown here are made up.
+
+### Overview
+
+![Overview](docs/screenshots/overview.png)
+
+### Spending
+
+![Spending](docs/screenshots/spending.png)
+
+### Transactions
+
+![Transactions](docs/screenshots/transactions.png)
+
+### Budget
+
+![Budget](docs/screenshots/budget.png)
+
+### Goals
+
+![Goals](docs/screenshots/goals.png)
+
 ## Run (RHEL / Fedora / Linux / macOS)
 
     python3 -m venv .venv

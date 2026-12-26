@@ -19,3 +19,6 @@ data/
 .venv/
 __pycache__/
 .DS_Store
+
+# Demo screenshots (made-up data only)
+!docs/screenshots/*.png
